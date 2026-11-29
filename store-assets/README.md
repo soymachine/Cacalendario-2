@@ -14,7 +14,8 @@ salida/<app>/            resultado, listo para subir
 
 Guías paso a paso para Google Play: `play-crear-fluxia-pro.html` (crear Fluxia Pro desde cero:
 app, primera build, formularios, ficha y publicación) y `play-app-content.html` (formularios de
-*App content* de las dos apps). Ábrelas en el navegador: cada valor tiene botón de copiar.
+*App content* de las dos apps). Para Apple, `app-review-notes.html` tiene las notas para App Review
+(respuesta a la Guideline 2.1) y el guion del vídeo. Ábrelas en el navegador: cada valor tiene botón de copiar.
 
 ## Qué se sube y dónde
 

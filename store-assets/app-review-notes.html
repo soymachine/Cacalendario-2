@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas para App Review</title>
+<style>
+  :root {
+    --bg: #EEF4FB; --surface: #fff; --text: #1a2633; --muted: #5b6b7c; --border: #d6e2ee;
+    --brand: #274867; --accent: #3C7DB8; --ok: #2f855a; --bad: #c53030;
+    --warn-bg: #fff6e0; --warn-border: #e5b84a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a25; --surface: #172636; --text: #e6eef6; --muted: #9db0c3; --border: #26394d;
+      --brand: #90B7DD; --accent: #7fb3e3; --ok: #68d391; --bad: #fc8181;
+      --warn-bg: #3a2f14; --warn-border: #a8842f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 Inter, system-ui, -apple-system, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; color: var(--brand); }
+  h2 { font-size: 23px; margin: 48px 0 4px; color: var(--brand); }
+  h3 { font-size: 17px; margin: 28px 0 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .lead, .muted { color: var(--muted); }
+  .muted { font-size: 13px; }
+  nav { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px; margin: 20px 0; }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 18px; white-space: nowrap; }
+  .tabs { display: flex; gap: 8px; margin: 18px 0 0; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  @media (prefers-color-scheme: dark) { .tabs button[aria-selected="true"] { color: #0f1a25; } }
+  .app { display: none; } .app.on { display: block; }
+  .field { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+  .field-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .field-head b { font-size: 14px; }
+  .req { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; }
+  .opt { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .count { margin-left: auto; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ok); }
+  .count.over { color: var(--bad); font-weight: 700; }
+  .copy { border: 1px solid var(--border); background: transparent; color: var(--accent); border-radius: 8px; padding: 2px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .value { white-space: pre-wrap; font-size: 14px; margin: 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; margin: 10px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--brand); color: #fff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { th { color: #0f1a25; } }
+  tr:last-child td { border-bottom: none; }
+  .note { border-left: 4px solid var(--warn-border); background: var(--warn-bg); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Notas para App Review</h1>
+  <p class="lead">Respuesta a <b>Guideline 2.1 — Information Needed</b> de Apple, para <b>Fluxia</b> (pacientes) y <b>Fluxia Pro</b> (profesionales). El texto va en inglés, que es lo que leen los revisores.</p>
+
+  <div class="note">
+    <b>Dónde se pega:</b> App Store Connect → la app → versión → <b>App Review Information</b> → <b>Notes</b> (máximo 4000 caracteres; el contador se pone en rojo si se pasa).
+    Antes de pegarlo, sustituye lo que va entre <code>[corchetes]</code>: el enlace del vídeo, el modelo de iPhone, la versión de iOS y las cuentas de prueba.
+  </div>
+
+  <nav><a href="#pa">Fluxia</a><a href="#ma">Fluxia Pro</a><a href="#video">Guion del vídeo</a><a href="#enviar">Responder a Apple</a></nav>
+
+  <h2 id="pa">Fluxia: diario de salud</h2>
+  <p class="muted">Pacientes · com.fluxiahealth.app</p>
+    <div class="field" data-max="4000"><div class="field-head"><b>Notes — Fluxia</b><span class="req">Notes</span><span class="count"></span><button class="copy">Copiar</button></div><p class="value">SCREEN RECORDING
+[link or &quot;attached&quot;] — recorded on [iPhone model], iOS [version]. It starts with the app launch and shows: sign in, account creation, logging a bowel movement, a urination and a meal (with photo), the calendar and statistics, editing an entry, signing out, and account deletion (Account tab &gt; Eliminar mi cuenta).
+
+PURPOSE AND AUDIENCE
+Fluxia is a free health diary for patients (adults, 18+) who are being followed up by a healthcare professional (gastroenterology, urology, nutrition, nursing). The patient logs bowel movements (Bristol stool scale), urinations and meals on the phone, and their professional sees the entries in real time in the companion app Fluxia Pro. It replaces paper diaries, which patients forget or fill in from memory the day of the appointment. Fluxia does not diagnose, give treatment advice or replace medical care; it only records what the patient enters and shares it with the professional the patient chose.
+
+HOW TO USE / DEMO ACCOUNT
+Sign in with email and password (Iniciar sesión / Registrarse):
+- Patient account: [email] / [password]
+This account is already linked to a demo professional and has sample entries.
+Main features: Registro tab (bottom, center) to log an entry — choose bowel movement, urination or meal at the top, fill in the fields and tap Guardar. Estadísticas tab (left) for the calendar and statistics; tap a day to see and edit its entries. Cuenta tab (right) for profile, linked professional, notifications, sign out and account deletion.
+Professional side (optional): the same data can be seen in Fluxia Pro with the professional demo account [email] / [password].
+Accounts can also be created in the app with email and password, Sign in with Apple or Google. Account deletion is in Cuenta &gt; Eliminar mi cuenta and permanently deletes all the user&#x27;s data.
+
+USER-GENERATED CONTENT
+Entries, notes and meal photos are private health records. They are only visible to the patient and to the professional(s) the patient accepted an invitation from. There is no public content, feed, chat or contact between users, so there is no content to report or users to block. The professional can stop the follow-up (archive the patient) and the patient can delete their account at any time.
+
+EXTERNAL SERVICES
+- Supabase (EU region): authentication, database, file storage for meal photos and server functions.
+- Sign in with Apple and Google Sign-In: optional login methods.
+- Apple Push Notification service, via Expo push notifications: optional reminders.
+- Resend: transactional emails (account confirmation, invitations).
+No AI services, no analytics or advertising SDKs, no in-app purchases. The patient app is completely free.
+
+REGIONAL DIFFERENCES
+The app works the same in every region where it is available. It is in Spanish. It is not distributed in China mainland.
+
+REGULATED INDUSTRY
+Fluxia is a symptom and intake diary, not a medical device: it does not diagnose, monitor vital signs or recommend treatment, and it is not certified as a medical device (CE/MDR, UKCA or FDA). It is published by Think Things Studio Barcelona S.L. (Spain, VAT ESB66920810). Health data is processed under the GDPR; privacy policy: https://fluxia-health.com/privacy</p></div>
+
+  <h2 id="ma">Fluxia Pro: seguimiento médico</h2>
+  <p class="muted">Profesionales · com.fluxiahealth.medics</p>
+    <div class="field" data-max="4000"><div class="field-head"><b>Notes — Fluxia Pro</b><span class="req">Notes</span><span class="count"></span><button class="copy">Copiar</button></div><p class="value">SCREEN RECORDING
+[link or &quot;attached&quot;] — recorded on [iPhone model], iOS [version]. It starts with the app launch and shows: sign in, the patient list with the follow-up traffic light, a patient&#x27;s detail (entries, Bristol trend, statistics, clinical notes), inviting a patient, the follow-up settings (what each patient has to log), Settings, sign out and account deletion (Ajustes &gt; Eliminar mi cuenta).
+
+PURPOSE AND AUDIENCE
+Fluxia Pro is for healthcare professionals (doctors, nurses, dietitians) who follow up patients between appointments, mainly in gastroenterology, urology and nutrition. The professional invites a patient by email; the patient logs bowel movements, urinations and meals in the free app Fluxia, and the professional sees the entries in real time. A traffic light (green, amber, red) shows which patients have stopped logging, so the professional knows who needs attention. It does not diagnose or recommend treatment: the clinical judgement is always the professional&#x27;s.
+
+HOW TO USE / DEMO ACCOUNT
+Sign in with email and password:
+- Professional account: [email] / [password]
+This account has an active plan and linked demo patients with sample entries.
+Main features: the home screen (Fluxia button in the bottom bar) shows the patient list; tap a patient to open their detail; &quot;+ Invitar paciente&quot; invites one by email; the Ajustes tab has the profile, traffic light thresholds, tags, plan status, the user guide, sign out and account deletion.
+Patient side (optional): patient demo account for Fluxia [email] / [password], linked to this professional.
+Professionals can also create an account in the app (email and password, Sign in with Apple or Google); new accounts get a 30-day free trial.
+
+PAID FEATURES
+The app has no in-app purchases and no links, buttons or prices to buy anything. Professional plans are a B2B subscription that clinics manage outside the app; the app only shows the current plan status. The demo account has an active plan, so every feature is available. If a professional deletes their account, any active subscription is cancelled automatically.
+
+USER-GENERATED CONTENT
+Clinical notes and tags are private and only visible to the professional who wrote them. Patient entries are only visible to the patient and the professional(s) the patient accepted. There is no public content, feed, chat or contact between users, so there is no content to report or users to block. The professional can archive a patient to stop the follow-up.
+
+EXTERNAL SERVICES
+- Supabase (EU region): authentication, database, file storage and server functions.
+- Sign in with Apple and Google Sign-In: optional login methods.
+- Resend: transactional emails (patient invitations, account confirmation).
+- Stripe: billing of professional plans, only on the website, never inside the app.
+No AI services, no analytics or advertising SDKs.
+
+REGIONAL DIFFERENCES
+The app works the same in every region where it is available. It is in Spanish. It is not distributed in China mainland.
+
+REGULATED INDUSTRY
+Fluxia Pro is a follow-up tool for professionals to see the diaries their own patients choose to share; it is not a medical device: it does not diagnose, monitor vital signs or recommend treatment, and it is not certified as a medical device (CE/MDR, UKCA or FDA). The professional is responsible for the care of their patients. It is published by Think Things Studio Barcelona S.L. (Spain, VAT ESB66920810). Health data is processed under the GDPR; privacy policy: https://fluxia-health.com/privacy</p></div>
+
+  <h2 id="video">Guion del vídeo</h2>
+  <p>Unos 2–3 minutos por app. Grábalo en un iPhone con el último iOS (Centro de control → <b>Grabar pantalla</b>), empezando con la app cerrada en la pantalla de inicio. Súbelo en <b>Attachment</b>, debajo de Notes, o como enlace no listado (YouTube, iCloud o Google Drive con acceso abierto) y pon el enlace en la línea <code>SCREEN RECORDING</code>.</p>
+
+  <h3>Fluxia (pacientes)</h3>
+    <ol>
+      <li>Abrir la app desde el icono (splash).</li>
+      <li>Iniciar sesión / Registrarse → enseñar &quot;Crear cuenta&quot; (sin completarla) y entrar con la cuenta de prueba.</li>
+      <li>Registro: una deposición (forma, color, cantidad…) → Guardar → modal &quot;Registro correcto&quot; → cerrar.</li>
+      <li>Registro: una micción → Guardar.</li>
+      <li>Registro: una comida con foto (hacer o elegir foto) → Guardar.</li>
+      <li>Estadísticas: calendario y estadísticas → tocar un día → abrir un registro → editarlo → guardar.</li>
+      <li>Cuenta: perfil, profesional vinculado, notificaciones → Cerrar sesión.</li>
+      <li>Borrado de cuenta: con <b>otra</b> cuenta creada para la ocasión (o con Iniciar sesión con Apple), Cuenta → Eliminar mi cuenta → confirmar → vuelve a la pantalla de acceso.</li>
+    </ol>
+
+  <h3>Fluxia Pro (profesionales)</h3>
+    <ol>
+      <li>Abrir la app desde el icono.</li>
+      <li>Iniciar sesión con la cuenta de prueba (enseñar que existe &quot;Crear cuenta médica&quot;).</li>
+      <li>Lista de pacientes con el semáforo y los filtros.</li>
+      <li>Abrir un paciente: registros, tendencia de Bristol, estadísticas, nota clínica nueva.</li>
+      <li>Configuración del seguimiento del paciente (qué registra, comidas) y archivar / reactivar.</li>
+      <li>&quot;+ Invitar paciente&quot;: rellenar un email (se puede no enviar).</li>
+      <li>Ajustes: perfil, semáforo, etiquetas, &quot;Tu suscripción&quot; (solo informativa), Guía de uso → Cerrar sesión.</li>
+      <li>Borrado de cuenta con una cuenta de profesional creada para la ocasión: Ajustes → Eliminar mi cuenta → confirmar.</li>
+    </ol>
+
+  <div class="note">No borres las cuentas de prueba que das a Apple: usa cuentas aparte para enseñar el borrado de cuenta.</div>
+
+  <h2 id="enviar">Responder a Apple</h2>
+  <ol>
+    <li>Pega la nota en <b>Notes</b> y adjunta el vídeo. Guarda.</li>
+    <li>Abre el enlace del email (App Review) y responde: <code>We have added the requested information and a screen recording to the App Review notes.</code></li>
+    <li>Vuelve a enviar la versión a revisión. No hace falta una build nueva.</li>
+  </ol>
+</main>
+<script>
+  document.querySelectorAll('.field').forEach((f) => {
+    const value = f.querySelector('.value');
+    const count = f.querySelector('.count');
+    const max = Number(f.dataset.max || 0);
+    const n = [...value.textContent].length;
+    count.textContent = max ? `${n} / ${max}` : `${n} caracteres`;
+    if (max && n > max) count.classList.add('over');
+    f.querySelector('.copy').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(value.textContent); e.target.textContent = 'Copiado ✓'; }
+      catch { e.target.textContent = 'Selecciona y copia'; }
+      setTimeout(() => (e.target.textContent = 'Copiar'), 1500);
+    });
+  });
+</script>
+</body>
+</html>
