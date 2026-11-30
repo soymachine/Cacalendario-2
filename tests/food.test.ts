@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import {
   DEFAULT_FOOD_CONFIG, EMPTY_FOOD_DRAFT, MAIN_MEALS,
   normalizeFoodConfig, linkFoodConfig, enableFoodConfig, isFoodActiveOn, isFoodExpectedOn, visibleFoodFields,
-  validateFoodDraft, foodDraftToColumns, suggestMealType, recentMeals, repeatMealDraft,
+  validateFoodDraft, foodDraftToColumns, isFieldVisible, isFieldRequired, suggestMealType, recentMeals, repeatMealDraft,
   computeFoodStats, foodAdherence, effectiveDaysSinceLast, foodLagDays, buildTimeline,
   planFoodReminder, localDateTimeIn, patientDaysSinceLast, availableRegisterTypes, entryTimestamp, isFutureOccurrence, foodPhotoPath,
   isBowelEntry, isUrineEntry, isFoodEntry, addTag, removeTag, addDays, daysBetween,
@@ -127,8 +127,20 @@ test('tipos de registro que ve el paciente según su pauta', () => {
 // ── Formulario del paciente ──
 
 test('el paciente solo ve los campos habilitados', () => {
-  const cfg = cfgWith({ fields: { photo: 'required', meal_type: 'optional', description: 'hidden', portion: 'hidden', tags: 'optional', notes: 'hidden' } });
+  const cfg = cfgWith({ tags: ['Gluten'], fields: { photo: 'required', meal_type: 'optional', description: 'hidden', portion: 'hidden', tags: 'optional', notes: 'hidden' } });
   assert.deepEqual(visibleFoodFields(cfg), ['photo', 'meal_type', 'tags']);
+});
+
+test('etiquetas obligatorias sin ninguna activada: no se muestran ni se exigen', () => {
+  const cfg = cfgWith({ tags: [], fields: { ...DEFAULT_FOOD_CONFIG.fields, tags: 'required', description: 'required' } });
+  assert.equal(isFieldVisible(cfg, 'tags'), false);
+  assert.equal(isFieldRequired(cfg, 'tags'), false);
+  assert.ok(!visibleFoodFields(cfg).includes('tags'));
+  const r = validateFoodDraft(cfg, { ...EMPTY_FOOD_DRAFT, description: 'Pescado con calabacín' });
+  assert.equal(r.ok, true, 'se puede guardar sin etiquetas');
+  // Con etiquetas activadas, sí se exige
+  const conTags = cfgWith({ tags: ['Sin gluten'], fields: { ...DEFAULT_FOOD_CONFIG.fields, tags: 'required' } });
+  assert.deepEqual(validateFoodDraft(conTags, { ...EMPTY_FOOD_DRAFT, description: 'x' }).missing, ['tags']);
 });
 
 test('validación de campos obligatorios', () => {
@@ -155,7 +167,7 @@ test('un registro completamente vacío se rechaza', () => {
 });
 
 test('el paciente crea un registro: columnas food_* limpias según la pauta', () => {
-  const cfg = cfgWith({ fields: { ...DEFAULT_FOOD_CONFIG.fields, portion: 'hidden' } });
+  const cfg = cfgWith({ tags: ['Gluten'], fields: { ...DEFAULT_FOOD_CONFIG.fields, portion: 'hidden' } });
   const draft: FoodDraft = {
     meal_type: 'lunch', description: '  Pasta con tomate  ', portion: 'large',
     tags: ['Gluten', 'gluten'], notes: ' con prisa ', hasPhoto: false,

@@ -298,15 +298,20 @@ export function availableRegisterTypes(
 }
 
 export function visibleFoodFields(cfg: FoodTrackingConfig): FoodField[] {
-  return FOOD_FIELDS.filter((f) => cfg.fields[f] !== 'hidden');
+  return FOOD_FIELDS.filter((f) => isFieldVisible(cfg, f));
 }
 
 export function isFieldVisible(cfg: FoodTrackingConfig, f: FoodField): boolean {
-  return cfg.fields[f] !== 'hidden';
+  if (cfg.fields[f] === 'hidden') return false;
+  // Etiquetas sin ninguna activada en la pauta: no hay nada que elegir, así que
+  // el campo no se muestra ni se exige aunque esté como obligatorio (si no, el
+  // paciente no podría guardar: "Falta por completar: Etiquetas").
+  if (f === 'tags' && (cfg.tags ?? []).length === 0) return false;
+  return true;
 }
 
 export function isFieldRequired(cfg: FoodTrackingConfig, f: FoodField): boolean {
-  return cfg.fields[f] === 'required';
+  return cfg.fields[f] === 'required' && isFieldVisible(cfg, f);
 }
 
 // ── Etiquetas ──
