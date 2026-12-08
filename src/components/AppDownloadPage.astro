@@ -6,7 +6,7 @@
 // App Links, ver public/.well-known/); allí la invitación aparece sola al
 // iniciar sesión (InviteModal). Sin la app, esta página explica los pasos.
 import '../styles/fluxia-tokens.css';
-import { APP_STORE_URL, PLAY_STORE_URL, APP_SCHEME_URL } from '../lib/appStores';
+import { APP_STORE_ID, APP_STORE_URL, PLAY_STORE_URL, APP_SCHEME_URL } from '../lib/appStores';
 
 interface Props {
   /** invite: email de invitación de un profesional · download: descarga general (/app/, /user antiguo). */
@@ -24,6 +24,8 @@ const stores = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <!-- Banner de Safari en iPhone: «Abrir» si Fluxia está instalada, «Obtener» si no. -->
+    <meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
     <title>{isInvite ? 'Te han invitado a Fluxia' : 'Descarga Fluxia'}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>

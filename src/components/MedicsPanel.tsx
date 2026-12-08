@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import * as RadixTooltip from '@radix-ui/react-tooltip';
 import { supabaseMedics as supabase } from '../lib/supabase';
 import { APP_VERSION } from '../lib/version';
+import { MEDICS_APP_STORE_URL, MEDICS_PLAY_STORE_URL } from '../lib/appStores';
 import Switch from 'rc-switch';
 import 'rc-switch/assets/index.css';
 import { PALETTES, FLUXIA_THEME } from '../lib/palettes';
@@ -1753,7 +1754,14 @@ export default function MedicsPanel() {
               </p>
             )}
 
-            <p className="medics-auth__version text-center text-xs text-fx-text-tertiary mt-8">{APP_VERSION}</p>
+            {/* Enlaces a la app Fluxia Pro (src/lib/appStores.ts) */}
+            <p className="medics-auth__apps text-center text-[13px] text-fx-text-tertiary mt-8 mb-0">
+              También en el móvil con Fluxia Pro:{' '}
+              <a href={MEDICS_APP_STORE_URL} target="_blank" rel="noopener" className="text-fx-ink-800 font-bold underline">App Store</a>
+              {' · '}
+              <a href={MEDICS_PLAY_STORE_URL} target="_blank" rel="noopener" className="text-fx-ink-800 font-bold underline">Google Play</a>
+            </p>
+            <p className="medics-auth__version text-center text-xs text-fx-text-tertiary mt-4">{APP_VERSION}</p>
           </div>
         </div>
       </div>

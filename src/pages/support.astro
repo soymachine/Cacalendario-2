@@ -1,5 +1,6 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import { APP_STORE_URL, PLAY_STORE_URL, MEDICS_APP_STORE_URL, MEDICS_PLAY_STORE_URL } from '../lib/appStores';
 ---
 <LegalLayout
   title="Soporte — Fluxia"
@@ -14,6 +15,14 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   </div>
 
   <article class="legal-doc">
+    <section>
+      <p class="legal-group-title">Descarga las apps</p>
+      <ul>
+        <li><strong>Fluxia</strong> (pacientes): <a href={APP_STORE_URL}>App Store</a> · <a href={PLAY_STORE_URL}>Google Play</a></li>
+        <li><strong>Fluxia Pro</strong> (profesionales sanitarios): <a href={MEDICS_APP_STORE_URL}>App Store</a> · <a href={MEDICS_PLAY_STORE_URL}>Google Play</a>. También desde el navegador en <a href="/medics">fluxia-health.com/medics</a>.</li>
+      </ul>
+    </section>
+
     <section>
       <p class="legal-group-title">Preguntas frecuentes · Pacientes (Fluxia)</p>
 

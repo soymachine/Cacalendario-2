@@ -1,6 +1,7 @@
 ---
 import MedicsPanel from '../components/MedicsPanel';
 import '../styles/fluxia-tokens.css';
+import { MEDICS_APP_STORE_ID } from '../lib/appStores';
 ---
 
 <html lang="es">
@@ -8,6 +9,8 @@ import '../styles/fluxia-tokens.css';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fluxia - Portal Médico</title>
+    <!-- Banner de Safari en iPhone/iPad: ofrece abrir o instalar Fluxia Pro. -->
+    <meta name="apple-itunes-app" content={`app-id=${MEDICS_APP_STORE_ID}`} />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body { font-family: var(--font-sans); background: var(--gradient-page); background-attachment: fixed; }
