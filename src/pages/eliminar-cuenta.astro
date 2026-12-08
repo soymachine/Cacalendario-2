@@ -1,5 +1,6 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import { APP_STORE_URL, PLAY_STORE_URL, MEDICS_APP_STORE_URL, MEDICS_PLAY_STORE_URL } from '../lib/appStores';
 // Página pública de eliminación de cuenta que piden Google Play (Data safety →
 // "Delete account URL") y App Store: tiene que nombrar las apps, explicar los
 // pasos y permitir pedir el borrado sin tener la app instalada.
@@ -14,13 +15,13 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <article class="legal-doc">
     <section>
       <h2>1. Desde la app (inmediato)</h2>
-      <p><strong>Fluxia — pacientes</strong></p>
+      <p><strong>Fluxia — pacientes</strong> (<a href={APP_STORE_URL}>App Store</a> · <a href={PLAY_STORE_URL}>Google Play</a>)</p>
       <ol>
         <li>Abre Fluxia e inicia sesión.</li>
         <li>Toca el icono de tu perfil, a la derecha de la barra inferior.</li>
         <li>Al final de la pantalla, toca <strong>Eliminar mi cuenta</strong> y confirma.</li>
       </ol>
-      <p><strong>Fluxia Pro — profesionales sanitarios</strong></p>
+      <p><strong>Fluxia Pro — profesionales sanitarios</strong> (<a href={MEDICS_APP_STORE_URL}>App Store</a> · <a href={MEDICS_PLAY_STORE_URL}>Google Play</a>)</p>
       <ol>
         <li>Abre la app Fluxia Pro e inicia sesión.</li>
         <li>Ve a <strong>Ajustes</strong>, en la barra inferior.</li>

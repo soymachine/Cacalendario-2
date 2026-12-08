@@ -2,6 +2,7 @@
 // Footer público (LP). Única vía de acceso a las páginas legales, que por
 // lo demás llevan el mismo menú y estilo que el resto de la web.
 interface Props { home?: boolean }
+import { APP_STORE_URL, PLAY_STORE_URL, MEDICS_APP_STORE_URL, MEDICS_PLAY_STORE_URL } from '../lib/appStores';
 const { home = false } = Astro.props;
 const base = home ? '' : '/';
 const product: [string, string][] = [
@@ -11,6 +12,13 @@ const product: [string, string][] = [
   ['#benefits', 'Ventajas'],
   ['#security', 'Seguridad'],
   ['#pricing', 'Precios'],
+];
+// Enlaces a las tiendas (src/lib/appStores.ts).
+const apps: [string | null, string][] = [
+  [APP_STORE_URL, 'Fluxia · App Store'],
+  [PLAY_STORE_URL, 'Fluxia · Google Play'],
+  [MEDICS_APP_STORE_URL, 'Fluxia Pro · App Store'],
+  [MEDICS_PLAY_STORE_URL, 'Fluxia Pro · Google Play'],
 ];
 const legal: [string, string][] = [
   ['/aviso-legal', 'Aviso legal'],
@@ -33,6 +41,12 @@ const legal: [string, string][] = [
         <h5>Producto</h5>
         <div class="footer-col-links">
           {product.map(([href, label]) => <a href={`${base}${href}`}>{label}</a>)}
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Apps</h5>
+        <div class="footer-col-links">
+          {apps.filter(([href]) => href).map(([href, label]) => <a href={href!} rel="noopener">{label}</a>)}
         </div>
       </div>
       <div class="footer-col">
